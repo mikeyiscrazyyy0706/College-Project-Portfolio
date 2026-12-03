@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tic-Tac-Toe | Archana Jha</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #eef2ff, #e0e7ff);
+      padding: 20px;
+    }
+    .back-link {
+      margin-bottom: 16px;
+      text-decoration: none;
+      color: #4f46e5;
+      font-weight: 500;
+    }
+    .game-card {
+      background: #ffffff;
+      padding: 30px;
+      border-radius: 18px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+      text-align: center;
+      width: 100%;
+      max-width: 350px;
+    }
+    h1 {
+      font-size: 1.7rem;
+      color: #0f172a;
+      margin-bottom: 8px;
+    }
+    #status {
+      color: #4f46e5;
+      font-weight: 600;
+      margin-bottom: 20px;
+      font-size: 1.05rem;
+    }
+    .board {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+    .cell {
+      height: 85px;
+      background: #f8fafc;
+      border: 2px solid #cbd5e1;
+      border-radius: 12px;
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: #1e293b;
+      cursor: pointer;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      transition: 0.2s;
+    }
+    .cell:hover {
+      background: #eef2ff;
+    }
+    .reset-btn {
+      background: #4f46e5;
+      color: #ffffff;
+      border: none;
+      padding: 11px 26px;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .reset-btn:hover {
+      background: #4338ca;
+    }
+  </style>
+</head>
+<body>
+
+  <a href="index.html" class="back-link">← Back to Portfolio</a>
+
+  <div class="game-card">
+    <h1>Tic-Tac-Toe</h1>
+    <p id="status">Player X's Turn</p>
+
+    <div class="board" id="board">
+      <div class="cell" onclick="makeMove(0)"></div>
+      <div class="cell" onclick="makeMove(1)"></div>
+      <div class="cell" onclick="makeMove(2)"></div>
+      <div class="cell" onclick="makeMove(3)"></div>
+      <div class="cell" onclick="makeMove(4)"></div>
+      <div class="cell" onclick="makeMove(5)"></div>
+      <div class="cell" onclick="makeMove(6)"></div>
+      <div class="cell" onclick="makeMove(7)"></div>
+      <div class="cell" onclick="makeMove(8)"></div>
+    </div>
+
+    <button class="reset-btn" onclick="resetGame()">Restart Game</button>
+  </div>
+
+  <script>
+    let currentPlayer = "X";
+    let boardState = ["", "", "", "", "", "", "", "", ""];
+    let gameActive = true;
+
+    const winPatterns = [
+      [0,1,2], [3,4,5], [6,7,8],
+      [0,3,6], [1,4,7], [2,5,8],
+      [0,4,8], [2,4,6]
+    ];
+
+    function makeMove(index) {
+      if (boardState[index] !== "" || !gameActive) return;
+
+      boardState[index] = currentPlayer;
+      const cells = document.getElementsByClassName("cell");
+      cells[index].innerText = currentPlayer;
+      cells[index].style.color = currentPlayer === "X" ? "#4f46e5" : "#e11d48";
+
+      if (checkWinner()) {
+        document.getElementById("status").innerText = `🎉 Player ${currentPlayer} Wins!`;
+        gameActive = false;
+        return;
+      }
+
+      if (!boardState.includes("")) {
+        document.getElementById("status").innerText = "🤝 Match Draw!";
+        gameActive = false;
+        return;
+      }
+
+      currentPlayer = currentPlayer === "X" ? "O" : "X";
+      document.getElementById("status").innerText = `Player ${currentPlayer}'s Turn`;
+    }
+
+    function checkWinner() {
+      return winPatterns.some(pattern => {
+        return pattern.every(i => boardState[i] === currentPlayer);
+      });
+    }
+
+    function resetGame() {
+      boardState = ["", "", "", "", "", "", "", "", ""];
+      currentPlayer = "X";
+      gameActive = true;
+      document.getElementById("status").innerText = "Player X's Turn";
+      const cells = document.getElementsByClassName("cell");
+      for (let cell of cells) {
+        cell.innerText = "";
+      }
+    }
+  </script>
+
+</body>
+</html>

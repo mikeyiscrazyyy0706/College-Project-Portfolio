@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ID Card Generator | Divyanshu Kumar</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Poppins", sans-serif;
+      }
+      body {
+        background: #f1f5f9;
+        padding: 25px;
+        color: #1e293b;
+      }
+      .top-bar {
+        max-width: 900px;
+        margin: 0 auto 20px;
+      }
+      .top-bar a {
+        text-decoration: none;
+        color: #4f46e5;
+        font-weight: 500;
+      }
+      .container {
+        max-width: 900px;
+        margin: auto;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 30px;
+        align-items: center;
+      }
+      .form-box {
+        background: #ffffff;
+        padding: 25px;
+        border-radius: 14px;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.05);
+      }
+      .form-box h2 {
+        margin-bottom: 18px;
+        color: #4f46e5;
+      }
+      .input-group {
+        margin-bottom: 12px;
+      }
+      .input-group label {
+        display: block;
+        font-size: 0.85rem;
+        margin-bottom: 4px;
+        font-weight: 500;
+      }
+      .input-group input {
+        width: 100%;
+        padding: 9px 10px;
+        border: 1px solid #cbd5e1;
+        border-radius: 8px;
+        font-size: 0.9rem;
+      }
+      .print-btn {
+        width: 100%;
+        padding: 12px;
+        background: #4f46e5;
+        color: #fff;
+        border: none;
+        border-radius: 8px;
+        font-size: 1rem;
+        font-weight: 500;
+        cursor: pointer;
+        margin-top: 8px;
+      }
+      .print-btn:hover {
+        background: #4338ca;
+      }
+
+      /* ID Card Preview */
+      .id-card {
+        width: 315px;
+        margin: auto;
+        background: #ffffff;
+        border-radius: 16px;
+        overflow: hidden;
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.12);
+        text-align: center;
+        border: 1px solid #e2e8f0;
+      }
+      .card-header {
+        background: linear-gradient(135deg, #4f46e5, #6366f1);
+        color: #ffffff;
+        padding: 20px 15px 42px;
+      }
+      .card-header h3 {
+        font-size: 1rem;
+        letter-spacing: 0.4px;
+      }
+      .card-header p {
+        font-size: 0.76rem;
+        opacity: 0.9;
+        margin-top: 2px;
+      }
+      .photo-box {
+        margin: -36px auto 12px;
+        width: 92px;
+        height: 92px;
+        border-radius: 50%;
+        border: 4px solid #ffffff;
+        overflow: hidden;
+        background: #eef2ff;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+      .photo-box img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .card-body {
+        padding: 6px 20px 22px;
+      }
+      .card-body h4 {
+        font-size: 1.25rem;
+        color: #0f172a;
+      }
+      .role-badge {
+        display: inline-block;
+        background: #eef2ff;
+        color: #4f46e5;
+        padding: 3px 12px;
+        border-radius: 12px;
+        font-size: 0.82rem;
+        font-weight: 600;
+        margin: 6px 0 14px;
+      }
+      .card-details {
+        text-align: left;
+        font-size: 0.85rem;
+        color: #475569;
+        border-top: 1px solid #f1f5f9;
+        padding-top: 12px;
+      }
+      .card-details p {
+        margin-bottom: 6px;
+      }
+
+      /* Print / Save sirf ID card ke liye */
+      @media print {
+        body {
+          background: #ffffff;
+          padding: 0;
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          min-height: 100vh;
+          -webkit-print-color-adjust: exact;
+          print-color-adjust: exact;
+        }
+        .top-bar,
+        .form-box {
+          display: none;
+        }
+        .container {
+          display: block;
+        }
+        .id-card {
+          box-shadow: none;
+          border: 1.5px solid #cbd5e1;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="top-bar">
+      <a href="index.html">← Back to Portfolio</a>
+    </div>
+
+    <div class="container">
+      <!-- Input Form -->
+      <div class="form-box">
+        <h2>ID Card Generator</h2>
+        <div class="input-group">
+          <label>College / Organization Name</label>
+          <input
+            type="text"
+            id="orgInput"
+            placeholder="e.g. SR Group of Institutions"
+            oninput="updateCard()"
+          />
+        </div>
+        <div class="input-group">
+          <label>Full Name</label>
+          <input
+            type="text"
+            id="nameInput"
+            placeholder="e.g. Divyanshu kumar"
+            oninput="updateCard()"
+          />
+        </div>
+        <div class="input-group">
+          <label>Course / Designation</label>
+          <input
+            type="text"
+            id="roleInput"
+            placeholder="e.g. B.Tech IT Student"
+            oninput="updateCard()"
+          />
+        </div>
+        <div class="input-group">
+          <label>ID Number</label>
+          <input
+            type="text"
+            id="idInput"
+            placeholder="e.g. SRGI-IT-2025"
+            oninput="updateCard()"
+          />
+        </div>
+        <div class="input-group">
+          <label>City / Location</label>
+          <input
+            type="text"
+            id="cityInput"
+            placeholder="e.g. Lucknow, UP"
+            oninput="updateCard()"
+          />
+        </div>
+        <div class="input-group">
+          <label>Valid Through</label>
+          <input
+            type="text"
+            id="validInput"
+            placeholder="e.g. 2025 – 2029"
+            oninput="updateCard()"
+          />
+        </div>
+        <div class="input-group">
+          <label>Upload Photo</label>
+          <input type="file" accept="image/*" onchange="loadPhoto(event)" />
+        </div>
+        <button class="print-btn" onclick="window.print()">
+          Print / Save ID Card
+        </button>
+      </div>
+
+      <!-- Live Preview Card -->
+      <div class="id-card">
+        <div class="card-header">
+          <h3 id="orgPreview">SR GROUP OF INSTITUTIONS</h3>
+          <p>STUDENT IDENTITY CARD</p>
+        </div>
+        <div class="photo-box">
+          <img
+            id="photoPreview"
+            src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%23eef2ff'/><circle cx='50' cy='38' r='18' fill='%234f46e5'/><path d='M20 88c0-18 13-28 30-28s30 10 30 28' fill='%234f46e5'/></svg>"
+            alt="Profile"
+          />
+        </div>
+        <div class="card-body">
+          <h4 id="namePreview">Divyanshu kumar</h4>
+          <span class="role-badge" id="rolePreview">B.Tech IT Student</span>
+          <div class="card-details">
+            <p>
+              <strong>ID No:</strong> <span id="idPreview">SRGI-IT-2025</span>
+            </p>
+            <p>
+              <strong>Location:</strong>
+              <span id="cityPreview">Lucknow, Uttar Pradesh</span>
+            </p>
+            <p>
+              <strong>Valid Thru:</strong>
+              <span id="validPreview">2025 – 2029</span>
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      function updateCard() {
+        document.getElementById("orgPreview").innerText =
+          document.getElementById("orgInput").value ||
+          "SR GROUP OF INSTITUTIONS";
+        document.getElementById("namePreview").innerText =
+          document.getElementById("nameInput").value || "Divyanshu kumar";
+        document.getElementById("rolePreview").innerText =
+          document.getElementById("roleInput").value || "B.Tech IT Student";
+        document.getElementById("idPreview").innerText =
+          document.getElementById("idInput").value || "SRGI-IT-2025";
+        document.getElementById("cityPreview").innerText =
+          document.getElementById("cityInput").value ||
+          "Lucknow, Uttar Pradesh";
+        document.getElementById("validPreview").innerText =
+          document.getElementById("validInput").value || "2025 – 2029";
+      }
+
+      function loadPhoto(event) {
+        const reader = new FileReader();
+        reader.onload = function () {
+          document.getElementById("photoPreview").src = reader.result;
+        };
+        reader.readAsDataURL(event.target.files[0]);
+      }
+    </script>
+  </body>
+</html>
